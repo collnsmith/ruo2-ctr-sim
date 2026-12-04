@@ -43,7 +43,9 @@ for r in info():
     n = np.arange(y.size, dtype=float)
     a, b = r["start"], min(r["stop"], y.size - 1)
     base = slice(a, a + 6)                                   # the CA at 0.0 V (about 8 points at the slowest rate)
-    sig = {"Ru": ru / ru[base].mean(), "Ti": ti / ti[base].mean(), "sum": y / y[base].mean()}
+    sig = {"Ru": ru / ru[base].mean(), "sum": y / y[base].mean()}
+    if r["ti"] is not None:                                  # no Ti spot on the 3.3 nm scans (ROI2 is a background box)
+        sig["Ti"] = ti / ti[base].mean()
     old = OLD[str(r["scan"])]
     P, d = old["P"], old["shift"]
     periodic = old["how"].startswith("period")
@@ -60,8 +62,9 @@ for r in info():
                 mx = max(mx, abs(curves(sig["sum"], n, a, b, Pp, dd)[1]))
         res["sum"]["max_any_timing"] = mx
     out[str(r["scan"])] = res
-    f = lambda k: f"{100 * res[k]['change']:+6.1f}±{100 * res[k]['change_err']:.1f}"
-    print(f"{r['scan']} {r['film']:>3s} nm ({r['H']:2d} {r['K']:2d} {r['L']:4.2f}) Ru/Ti {ru[base].mean() / ti[base].mean():5.2f} "
+    f = lambda k: f"{100 * res[k]['change']:+6.1f}±{100 * res[k]['change_err']:.1f}" if k in res else "   n/a"
+    rt = f"{ru[base].mean() / ti[base].mean():5.2f}" if r["ti"] is not None else "  n/a"
+    print(f"{r['scan']} {r['film']:>3s} nm ({r['H']:2d} {r['K']:2d} {r['L']:4.2f}) Ru/Ti {rt} "
           f"P {P:6.1f} shift {d:+6.1f} R2(Ru) {q:.2f} {'periodic' if periodic else 'flat    '} "
           f"change Ru {f('Ru')} Ti {f('Ti')} sum {f('sum')} %"
           + (f"  max any timing {100 * res['sum']['max_any_timing']:.1f} %" if not periodic else ""))

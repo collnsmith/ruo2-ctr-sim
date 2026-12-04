@@ -1,5 +1,8 @@
 """Absolute sync of the stationary CV scans: every X-ray point gets the potential EC-Lab applied at that moment.
 
+Signal (2026-12-03): the signal ROI(s) of the background-subtracted images only, divided by the SPEC
+monitor x transm. Before that fix the 3.3 nm scans also added ROI2, a background box, and nothing was divided by the monitor.
+
 Times: SPEC point time = the file's #D time + the point's Epoch column; EC-Lab time = the sequence start (file timestamp,
 shared by the CA and CV files of a sequence) + time/s. Both clocks are local beamline time.
 
@@ -33,13 +36,14 @@ SPECF = os.path.join(here, "data", "08_9_3.3nm.spec")
 SPEC = parse_spec_file(SPECF)
 D0 = dt.datetime(2026, 10, 9, 13, 37, 24)                 # #D of the file, the time of #E (Epoch column = s since it)
 D2, D3, D4 = "Collin_08102026", "Collin_08112026", "Collin_08122026"
-# scan: (film, H K L, Ru ROI, Ti ROI, EC folder, EC file pattern, Start, Stop)
+# scan: (film, H K L, Ru ROI, Ti ROI, EC folder, EC file pattern, Start, Stop). Ti ROI None: no Ti spot (3.3 nm files,
+# whose ROI2 / ROI3 are background boxes; corrected 2026-12-03, before which ROI2 was added to the signal).
 SCANS = {
-    120: ("3.3", "0 -1 2.75", "ROI1", "ROI2", D2, "*scan119_0*", 73, 433),
-    125: ("3.3", "0 -1 3.25", "ROI1", "ROI2", D2, "*scan125_0*", 50, 432),
-    147: ("3.3", "0 -1 1.25", "ROI1", "ROI2", D2, "*scan147_0*", 50, 312),
-    222: ("3.3", "0 -1 3.16", "ROI1", "ROI2", D2, "*scan222_0*", 50, 250),
-    223: ("3.3", "0 -1 3.16", "ROI1", "ROI2", D2, "*scan223_0*", 51, 410),
+    120: ("3.3", "0 -1 2.75", "ROI1", None, D2, "*scan119_0*", 73, 433),
+    125: ("3.3", "0 -1 3.25", "ROI1", None, D2, "*scan125_0*", 50, 432),
+    147: ("3.3", "0 -1 1.25", "ROI1", None, D2, "*scan147_0*", 50, 312),
+    222: ("3.3", "0 -1 3.16", "ROI1", None, D2, "*scan222_0*", 50, 250),
+    223: ("3.3", "0 -1 3.16", "ROI1", None, D2, "*scan223_0*", 51, 410),
     311: ("7", "0 1 2.75", "ROI2", "ROI1", D3, "*scan311_0*", 50, 287),
     314: ("7", "0 1 3.16", "ROI2", "ROI1", D3, "*scan314_0*", 50, 308),
     316: ("7", "0 1 3.25", "ROI2", "ROI1", D3, "*scan316_0*", 50, 211),
@@ -52,6 +56,8 @@ SCANS = {
     501: ("4.1", "0 -1 3.25", "ROI1", "ROI2", D4, "*scan501_0*", 20, 210),
     503: ("4.1", "0 -1 2.84", "ROI1", "ROI2", D4, "*scan503_0*", 20, 182),
     519: ("4.1", "-2 0 1.75", "ROI1", "ROI2", D4, "*scan519_0*", 20, 242),
+    126: ("3.3", "-2 0 1.75", "ROI1", "ROI2", D2, "*scan126_0*", 50, 227),     # OH-blind control (2026-12-03); both ROIs signal
+    356: ("7", "2 0 1.75", "ROI2", "ROI1", D3, "*scan356_0*", 20, 217),        # OH-blind control (2026-12-03)
 }
 CV_RATE = 0.005
 
@@ -72,9 +78,13 @@ def ec_trace(folder, pat):
     return start, t[o], E[o]
 
 def xray(n, ru, ti):
+    """Signal ROI sum(s) of the background-subtracted images, divided by the SPEC monitor x transm (2026-12-03)."""
     tab = parse_roi_sums(open(os.path.join(here, "data", f"ROIs_s{n}_sums.txt")).read())[n]
-    y = np.asarray(tab[ru], float) + np.asarray(tab[ti], float)
-    return y
+    y = np.asarray(tab[ru], float) + (np.asarray(tab[ti], float) if ti else 0.0)
+    d = SPEC[n].data
+    norm = np.asarray(d["Monitor"], float) * (np.asarray(d["transm"], float) if "transm" in d else 1.0)
+    k = min(y.size, norm.size)
+    return y[:k] / norm[:k]
 
 def shapes(E):
     lin = np.clip(E / 0.7, 0, 1)

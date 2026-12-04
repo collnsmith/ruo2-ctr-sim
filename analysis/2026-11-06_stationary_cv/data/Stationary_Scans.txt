@@ -1,11 +1,13 @@
 # Start marks the data point number the EC control began. Each started with a 30s CA at 0.0 V. Ag/AgCl reference
 # Ru signal was separated in some scans, Ti signal is usually flat or tracks Ru to a lesser degree
+# Correction 2026-12-03: in the 3.3 nm sums files (120, 125, 147, 222, 223) only ROI1 is a signal ROI; ROI2 and ROI3
+# are the background boxes (see the [ROI positions] section of each sums file). On 7 nm and 4.1 nm, ROI1 and ROI2 are both signal.
 
 #Scan H K L mV/s Start Stop E1 E2 Thickness
-120 0 -1 2.75 5 73 433 0.0 0.7 3.3  # ROI1 Ru, ROI2 Ti, sum for integrated signal
-125 0 -1 3.25 5 50 432 0.0 0.7 3.3  # ROI1 Ru, ROI2 Ti, sum for integrated signal
-147 0 -1 1.25 5 50 312 0.0 0.7 3.3  # ROI1 Ru, ROI2 Ti, sum for integrated signal
-222 0 -1 3.16 5 50 250 0.0 0.7 3.3  # ROI1 Ru, ROI2 Ti, sum for integrated signal
+120 0 -1 2.75 5 73 433 0.0 0.7 3.3  # ROI1 Ru (signal); ROI2, ROI3 are background boxes (already subtracted from the image), not a Ti spot: use ROI1 alone
+125 0 -1 3.25 5 50 432 0.0 0.7 3.3  # ROI1 Ru (signal); ROI2, ROI3 are background boxes (already subtracted from the image), not a Ti spot: use ROI1 alone
+147 0 -1 1.25 5 50 312 0.0 0.7 3.3  # ROI1 Ru (signal); ROI2, ROI3 are background boxes (already subtracted from the image), not a Ti spot: use ROI1 alone
+222 0 -1 3.16 5 50 250 0.0 0.7 3.3  # ROI1 Ru (signal); ROI2, ROI3 are background boxes (already subtracted from the image), not a Ti spot: use ROI1 alone
 311 0 1 2.75 5 50 287 0.0 0.7 7     # ROI2 Ru, ROI1 Ti, sum for integrated signal
 314 0 1 3.16 5 50 308 0.0 0.7 7     # ROI2 Ru, ROI1 Ti, sum for integrated signal
 316 0 1 3.25 5 50 211 0.0 0.7 7     # ROI2 Ru, ROI1 Ti, sum for integrated signal

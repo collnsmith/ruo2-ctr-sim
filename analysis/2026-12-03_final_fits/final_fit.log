@@ -1,0 +1,25 @@
+[     0 s] 19 well-behaved scans, 13 OH scans, cores 2
+[     0 s] film leads {'4.1 nm': 'ds1', '7 nm': 'ds17'} | surface groups {'4.1 nm -0.1 V': 'ds1', '4.1 nm -0.238 V': 'ds2', '4.1 nm 0 V': 'ds3', '4.1 nm 0.15 V': 'ds11', '4.1 nm 0.35 V': 'ds12', '4.1 nm 0.7 V': 'ds7', '4.1 nm OCV': 'ds13', '7 nm -0.1 V': 'ds17', '7 nm 0 V': 'ds18', '7 nm 0.15 V': 'ds23', '7 nm 0.35 V': 'ds24', '7 nm 0.7 V': 'ds20', '7 nm OCV': 'ds25'}
+[   346 s] 1 film + surface on 19 scans, x_OH from 0.1: red chi2 17.711 | 4.1 nm 9.34 TL 7 nm 24.23 TL
+[   716 s] 1 film + surface on 19 scans, x_OH from 0.5: red chi2 17.711 | 4.1 nm 9.34 TL 7 nm 24.23 TL
+[  1048 s] 1 film + surface on 19 scans, x_OH from 0.9: red chi2 17.711 | 4.1 nm 9.34 TL 7 nm 24.23 TL
+[  1048 s]   film 4.1 nm {'thickness_mean_tl': (9.339, 0.172), 'eps_perp': (1.162, 0.051), 'roughness_tl': (0.584, 0.035), 'thickness_spread_tl': (2.293, 0.105), 'interface_A': (3.0, 0.02)}
+[  1048 s]   film 7 nm {'thickness_mean_tl': (24.233, 0.188), 'eps_perp': (0.507, 0.021), 'roughness_tl': (1.295, 0.081), 'thickness_spread_tl': (1.465, 0.128), 'interface_A': (3.36, 0.016)}
+[  1048 s]   at a bound after step 1: ['ds1.interface_A']
+[  1059 s] 2 OH on 13 scans, x_OH from 0.1: red chi2 11.415, z_H2O 2.638
+[  1073 s] 2 OH on 13 scans, x_OH from 0.5: red chi2 11.415, z_H2O 2.638
+[  1096 s] 2 OH on 13 scans, x_OH from 0.9: red chi2 11.415, z_H2O 2.638
+[  1096 s]    4.1 nm -0.1 V    x_OH 0.634 +- 0.179
+[  1096 s]    4.1 nm -0.238 V  x_OH 0.734 +- 0.181
+[  1096 s]    4.1 nm 0 V       x_OH 0.759 +- 0.190
+[  1096 s]    4.1 nm 0.15 V    x_OH 0.682 +- 0.180
+[  1096 s]    4.1 nm 0.35 V    x_OH 0.571 +- 0.172
+[  1096 s]    4.1 nm 0.7 V     x_OH 0.508 +- 0.170
+[  1096 s]    4.1 nm OCV       x_OH 0.000 +- 0.112
+[  1096 s]    7 nm -0.1 V      x_OH 0.000 +- 0.130
+[  1096 s]    7 nm 0 V         x_OH 0.000 +- 0.160
+[  1096 s]    7 nm 0.15 V      x_OH 0.025 +- 0.154
+[  1096 s]    7 nm 0.35 V      x_OH 0.159 +- 0.156
+[  1096 s]    7 nm 0.7 V       x_OH 0.067 +- 0.129
+[  1096 s]    7 nm OCV         x_OH 0.000 +- 0.147
+[  1096 s] done

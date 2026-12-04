@@ -32,11 +32,11 @@
    "row": 0,
    "col": 4,
    "colspan": 8,
-   "chart_family": "three small multiples, change vs potential",
-   "message": "At fixed L the intensity follows the potential reversibly: down at L 2.75, up at L 3.16 and flat on the metal rod, in both films",
-   "data_path": "stationary_curves.csv",
-   "label_budget": 4,
-   "ask": "Three panels sharing y, percent change from the 0.20 V SHE hold vs E in V SHE: (0 1 2.75), (0 1 3.16), (2 0 1.75) metal rod; per film the mean over scans, anodic and cathodic sweeps"
+   "chart_family": "overlaid data lines with zoom insets, log y",
+   "message": "The 7 nm rod changes with potential at the stationary-scan positions, visible in zooms at L 2.75 and 3.16",
+   "data_path": "rods_7nm.csv",
+   "label_budget": 3,
+   "ask": "7 nm (0 1 L) data at five potentials, lines only, log y, linear zoom insets at L 2.75 and 3.16"
   },
   {
    "letter": "c",
@@ -56,11 +56,11 @@
    "row": 1,
    "col": 4,
    "colspan": 8,
-   "chart_family": "data points with fit lines, log y",
-   "message": "The CTR-fitted film and surface model describes the 7 nm (0 1) rod segment at both ends of the potential window",
-   "data_path": "rods_7nm.csv",
-   "label_budget": 3,
-   "ask": "7 nm (0 1 L) |F| data with error bars and fitted model at 0.10 and 0.90 V SHE, log y, no line across the skipped Bragg region"
+   "chart_family": "three small multiples, change vs potential",
+   "message": "At fixed L the intensity follows the potential reversibly: down at L 2.75, up at L 3.16 and flat on the metal rod, in both films",
+   "data_path": "stationary_curves.csv",
+   "label_budget": 4,
+   "ask": "Three panels sharing y, percent change vs E in V SHE: (0 1 2.75), (0 1 3.16), (2 0 1.75) metal rod; per film the mean over scans, anodic and cathodic sweeps"
   }
  ]
 }

@@ -1,5 +1,9 @@
 # CTR fits for the CUS OH coverage, 4.1 and 7 nm films (5 Nov 2026)
 
+> **Superseded for reporting (3 Dec 2026):** `../2026-12-03_final_fits/` refits with dz_Obr = 0 in both steps, nothing linked
+> between the films (this folder's film step linked dz_Obr across films by potential label), and wider thickness bounds (this
+> fit ended on them). There the 7 nm CTR series resolves no potential dependence of x_OH (p = 0.88).
+
 `summary.pdf` is the one-page result (figures `fig1..3_*.png`, built by `make_summary.py`). Every number
 in it comes from the files below.
 

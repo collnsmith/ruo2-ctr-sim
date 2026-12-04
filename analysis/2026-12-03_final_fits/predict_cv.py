@@ -66,10 +66,17 @@ def main():
         return float(m.intensity(H, K, [L], values(film, x, thickness))[0])
 
     # ---- 1. full swing, and its sign over thickness
-    swing, sens = {}, {}
+    swing, sens, obr = {}, {}, {}
     for film, refl in REFL.items():
         for H, K, L in refl:
             swing[f"{film} ({H} {K} {L:g})"] = I(film, H, K, L, 1.0) / I(film, H, K, L, 0.0) - 1
+            # alternative surface change with the same potential window: bridging O from Rao's protonated height
+            # (dz_Obr 0.35 A) to 0, CUS unchanged (x_OH 0), and both together
+            v0 = values(film, 0.0); v0["dz_Obr"] = 0.35
+            vb = values(film, 0.0); vc = values(film, 1.0)
+            i0 = float(m.intensity(H, K, [L], v0)[0])
+            obr[f"{film} ({H} {K} {L:g})"] = dict(bridging_O_only=float(m.intensity(H, K, [L], vb)[0]) / i0 - 1,
+                                                   bridging_O_and_CUS_OH=float(m.intensity(H, K, [L], vc)[0]) / i0 - 1)
         grid = np.arange(20.0, 27.01, 0.25) if film == "7 nm" else np.arange(8.5, 12.01, 0.1)
         for H, K, L in [r for r in refl if r[0] == 0] + [(0, refl[0][1], 3.25)]:
             ch = [I(film, H, K, L, 1.0, t) / I(film, H, K, L, 0.0, t) - 1 for t in grid]
@@ -103,18 +110,21 @@ def main():
             pth = next((q for q in path.get(key, []) if q["E_AgAgCl"] == 0.7), None)
             table.append(dict(film=film, H=H, K=K, L=L, control=H != 0, scans=ns, measured=mA, measured_err=mE,
                               full_swing=sw, sign_agrees=bool(np.sign(sw) == np.sign(mA)) if H == 0 else None,
+                              bridging_O_only=obr[key]["bridging_O_only"], bridging_O_and_CUS_OH=obr[key]["bridging_O_and_CUS_OH"],
                               fitted_states_0_to_0p7=None if pth is None else pth["pred"],
                               fitted_states_range=None if pth is None else (pth["lo"], pth["hi"])))
     for r in table:
         print(f"{r['film']:7s} ({r['H']:2d} {r['K']:2d} {r['L']:4.2f}) measured {100*r['measured']:+6.1f} +- {100*r['measured_err']:.1f} %  "
-              f"full swing {100*r['full_swing']:+6.1f} %  sign agrees {r['sign_agrees']}"
+              f"full swing {100*r['full_swing']:+6.1f} %  sign agrees {r['sign_agrees']}  "
+              f"| bridging O only {100*r['bridging_O_only']:+6.1f} %, both {100*r['bridging_O_and_CUS_OH']:+6.1f} %"
               + ("" if r["fitted_states_0_to_0p7"] is None else
                  f"  fitted states 0->0.7 V {100*r['fitted_states_0_to_0p7']:+6.1f} % "
                  f"[{100*r['fitted_states_range'][0]:+.1f}, {100*r['fitted_states_range'][1]:+.1f}]"))
     for k, v in sens.items():
         print(f"  sign over thickness {k}: negative in {100*v['frac_negative']:.0f} % of {len(v['thickness_tl'])} thicknesses "
               f"({v['thickness_tl'][0]:g}-{v['thickness_tl'][-1]:g} TL)")
-    json.dump(dict(she_offset=SHE, t_33_tl=T_33, full_swing=swing, sign_over_thickness=sens, fitted_state_path_7nm=path,
+    json.dump(dict(she_offset=SHE, t_33_tl=T_33, full_swing=swing, bridging_O_alternative=obr, sign_over_thickness=sens,
+                   fitted_state_path_7nm=path,
                    table=table), open(HERE / "predictions.json", "w"), indent=1, default=float)
 
     # ---- plot data
@@ -152,21 +162,24 @@ def main():
             if c is None:
                 continue
             for i, e in enumerate(mid):
-                rows.append([n, film, L, round(e, 4), round(e + SHE, 4), c["raw"]["anodic"][i], c["raw"]["cathodic"][i], c["raw"]["mean"][i]])
+                rows.append([n, film, L, round(e, 4), round(e + SHE, 4), c["raw"]["curve"]["anodic"][i], c["raw"]["curve"]["cathodic"][i], c["raw"]["curve"]["mean"][i]])
     write("c_stationary_curves.csv", ["scan", "film", "L", "E_V_AgAgCl", "E_V_SHE", "dI_anodic", "dI_cathodic", "dI_mean"], rows,
           "Stationary scans: X-ray signal relative to the 30 s hold at 0 V Ag/AgCl, binned in E per sweep (14 bins), clock-synced\n"
           "potential. Signal ROIs only, background-subtracted images, divided by monitor x transm. From curves_sync.json.\n"
           "L 1.75 rows are the OH-blind controls ((2 0) on 7 nm, (-2 0) on 3.3 nm).")
     write("d_measured_vs_predicted.csv",
           ["film", "H", "K", "L", "control", "scans", "measured_0_to_0p7V", "measured_err", "model_full_swing", "sign_agrees",
+           "model_bridging_O_only", "model_bridging_O_and_CUS_OH",
            "model_fitted_states_0_to_0p7V", "fitted_states_lo", "fitted_states_hi"],
           [[r["film"], r["H"], r["K"], r["L"], int(r["control"]), " ".join(map(str, r["scans"])), r["measured"], r["measured_err"],
             r["full_swing"], "" if r["sign_agrees"] is None else int(r["sign_agrees"]),
+            r["bridging_O_only"], r["bridging_O_and_CUS_OH"],
             "" if r["fitted_states_0_to_0p7"] is None else r["fitted_states_0_to_0p7"],
             "" if r["fitted_states_range"] is None else r["fitted_states_range"][0],
             "" if r["fitted_states_range"] is None else r["fitted_states_range"][1]] for r in table],
           "Measured: clock-synced step amplitude from 0 to 0.7 V Ag/AgCl (0.197 to 0.897 V SHE), weighted over scans (sync_abs.json).\n"
           "model_full_swing: CUS H2O -> OH (x_OH 0 -> 1), coherent intensity; only its sign is compared.\n"
+          "model_bridging_O_only: bridging O 0.35 -> 0 A (Rao's protonated height to 0), CUS H2O kept; _and_CUS_OH: both changes.\n"
           "model_fitted_states: 7 nm, fitted surface at 0.7 V vs at 0 V, range from the x_OH errors (not used as a coverage).")
     print("plot data written:", sorted(x.name for x in PD.iterdir()))
 

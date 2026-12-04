@@ -114,6 +114,7 @@ change where the stationary scans were taken; the whole-segment fit does not ass
   potentials (lines only, open circuit left out) with linear zoom insets at L 2.75 and 3.16; c measured change
   0.20 -> 0.90 V SHE against the model's direction; d stationary scans at L 2.75, 3.16 and a metal rod, both films.
   e (full width) I(3.16) / I(2.75) vs potential, 7 nm: CTR rods read at L 2.75-2.77 / 3.15-3.17 against the stationary scans.
+  Panels are tiled with 4 mm between columns and 1 mm between rows, the blank strip under each row trimmed.
   Built panel by panel (outline.json; review in figure5_review_r1.json, round 2 accepted; rounds 3-4 restyled to the paper's
   look: DejaVu Sans, boxed frames with inward ticks, the draft's greens (3.3 nm dark green, 7 nm tab:green, thinner darker as
   in its Fig. 2a), open circles / squares; no titles, reflections named inside the axes, the rest left to the caption). Panel b: drift-corrected curves, each scan relative to its value at 0.22 V SHE. Panel c: fit linear in E with

@@ -111,7 +111,8 @@ change where the stationary scans were taken; the whole-segment fit does not ass
 ## Figures (`figures/`)
 
 - `fig_sxrd_main.png` (180 mm): a model rod for CUS H2O vs OH; b stationary scans at L 2.75, 3.16 and a metal rod, both films;
-  c measured change 0.20 -> 0.90 V SHE against the model's direction; d 7 nm rod segment and fit at 0.10 and 0.90 V SHE.
+  c measured change 0.20 -> 0.90 V SHE against the model's direction; d 7 nm rod segment at the five controlled
+  potentials (open circuit left out), CTR fits overlaid (left) beside the data with points joined (right).
   Built panel by panel (outline.json; review in figure5_review_r1.json, round 2 accepted; rounds 3-4 restyled to the paper's
   look: DejaVu Sans, boxed frames with inward ticks, the draft's greens (3.3 nm dark green, 7 nm tab:green, thinner darker as
   in its Fig. 2a), open circles / squares; no titles, reflections named inside the axes, the rest left to the caption). Panel b: drift-corrected curves, each scan relative to its value at 0.22 V SHE. Panel c: fit linear in E with

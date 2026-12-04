@@ -16,7 +16,7 @@ D = json.load(open(os.path.join(here, "sync_abs.json")))["offset_used"]["d"]
 BINS = np.linspace(0, 0.7, 15)
 MID = 0.5 * (BINS[1:] + BINS[:-1])
 USE = {"3.3": [120, 222, 223], "7": [311, 314, 341, 343, 344], "4.1": [496, 497, 498]}   # L 2.75 and 3.16, as slide 12b
-EXTRA = [125, 316, 501, 503, 147]
+EXTRA = [125, 316, 501, 503, 147, 126, 356]   # 126, 356: OH-blind controls (2026-12-03)
 
 def curve(n, detrend):
     t, y, E, *_ = series(n, D)

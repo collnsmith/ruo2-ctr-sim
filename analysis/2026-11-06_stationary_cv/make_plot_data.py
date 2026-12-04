@@ -39,9 +39,9 @@ def hkl(H, K, L):
 cv3, timing = J("cv3.json"), J("cv_timing.json")
 pn, b3, rb = J("process_new.json"), J("process_batch3.json"), J("robust_cv.json")
 SC = {}
-for s, r in cv3.items():                          # first batch: roles, timing and windows from the extraction
+for s, r in cv3.items():                          # first batch: roles, timing and windows from the extraction (ti None: no Ti spot, 3.3 nm)
     SC[int(s)] = dict(film=r["film"], H=r["H"], K=r["K"], L=r["L"], rate=5, start=r["start"], stop=min(r["stop"], r["n"] - 1) if "n" in r else r["stop"],
-                      sum=(r["ru"], r["ti"]), ru=r["ru"], ti=r["ti"], P=timing[s]["P"], shift=timing[s]["shift"],
+                      sum=tuple(c for c in (r["ru"], r["ti"]) if c), ru=r["ru"], ti=r["ti"], P=timing[s]["P"], shift=timing[s]["shift"],
                       timing="data" if timing[s]["how"].startswith("period") else "nominal 0.3 images/s",
                       kind="control" if (r["H"], r["K"]) == (2, 0) else "OH")
 SC[147]["timing"] = "Ru peak spacing (71.5), hold at the logged Start, no shift"
@@ -116,7 +116,7 @@ for s in sorted(SC):
               crow, note=f"scan {s}: change relative to the 0 V hold, averaged over cycles in 0.05 V bins; timing {c['timing']}")
     # summary row
     if str(s) in rb:
-        pp = (rb[str(s)]["sum"]["sine_pp"], rb[str(s)]["Ru"]["sine_pp"], rb[str(s)]["Ti"]["sine_pp"], rb[str(s)]["sum"]["noise"])
+        pp = (rb[str(s)]["sum"]["sine_pp"], rb[str(s)]["Ru"]["sine_pp"], rb[str(s)].get("Ti", {}).get("sine_pp", np.nan), rb[str(s)]["sum"]["noise"])
         lin = (cv3[str(s)]["sum"]["change"], cv3[str(s)]["sum"]["change_err"])
     elif str(s) in pn:
         r = pn[str(s)]; pp = (r["sine_pp"], np.nan, np.nan, r["noise"]); lin = (r.get("change", np.nan), r.get("change_err", np.nan))
@@ -124,7 +124,7 @@ for s in sorted(SC):
         r = b3[str(s)]; pp = (r["sine_pp"], r.get("Ru_sine_pp", np.nan), r.get("Ti_sine_pp", np.nan), r["noise"]); lin = (r.get("change", np.nan), r.get("change_err", np.nan))
     if c["kind"] == "control": lin = (np.nan, np.nan)
     if s == 147: lin = (np.nan, np.nan)            # hysteretic: a linear change in E does not describe it
-    ratio = float(col(c["ru"])[a:a + 6].mean() / col(c["ti"])[a:a + 6].mean()) if c["ru"] else np.nan
+    ratio = float(col(c["ru"])[a:a + 6].mean() / col(c["ti"])[a:a + 6].mean()) if c["ru"] and c["ti"] else np.nan
     summary.append([s, c["film"], c["H"], c["K"], c["L"], c["kind"], c["rate"], a, b, c["timing"], c["P"] if c["P"] else np.nan,
                     pp[0], pp[1], pp[2], pp[3], lin[0], lin[1], ratio])
 write("03_cv_summary/cv_amplitudes.csv",

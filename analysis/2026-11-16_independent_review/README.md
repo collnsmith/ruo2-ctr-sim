@@ -24,6 +24,18 @@ python analysis/2026-11-16_independent_review/day1_cv.py
 python analysis/2026-11-16_independent_review/checks.py
 ```
 
+> **Correction, 2026-12-03.** The 3.3 nm stationary-scan numbers this review took from the earlier folder added a background
+> box (ROI2) to the signal ROI. See the correction section at the top of `../2026-11-06_stationary_cv/README.md`.
+> Not re-run here (`checks.py`, `day1_cv.py` unchanged). Affected:
+> - item 1: the 3.3 nm sizes; corrected 0 to 0.7 V changes are -25.4 +- 3.6 % (L 2.75), +11.75 +- 0.48 % (L 3.16),
+>   -20.0 +- 1.7 % (L 3.25); the 25 mV/s swing ratio of scan 222 was computed on the old sum;
+> - item 3: the 3.3 nm half-way potential is now 0.215 +- 0.018 V Ag/AgCl (3 scans; was 0.24 +- 0.04), 7 nm 0.202 +- 0.016;
+>   difference +0.012 +- 0.024 V (the 95 % interval quoted below is for the old values);
+> - item 7: the switch difference used there changes accordingly;
+> - item 8: the "expected" range for a switching film was built from the old 3.3 nm sizes.
+> Unaffected: the signs, p-values and SPEC-ROI checks (the corrected channel responds more strongly), 7 nm, 4.1 nm and the
+> EC findings.
+
 ## Sources
 
 **Used:**

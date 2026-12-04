@@ -5,6 +5,50 @@ film, which ROI is Ru and which is Ti). Program: 30 s CA at 0.0 V from Start, th
 5 mV/s (280 s per cycle). Scan 222 changes to 25 mV/s at about point 257, after its Stop (250), so none of that is used.
 No SPEC file: no monitor or filter normalisation, and the time comes from the point number.
 
+## Correction, 2026-12-03: the 3.3 nm stationary scans used a background box as signal
+
+**What was wrong.** In the 3.3 nm sums files (120, 125, 147, 222, 223) only ROI1 is a signal ROI. ROI2 and ROI3 are the two
+64 x 102 px background boxes (see the `[ROI positions]` section of each sums file), whose median was already subtracted from
+every image before the ROIs were summed. `Stationary_Scans.txt` labelled ROI2 "Ti", and `extract.py` / `sync_abs.py` added it
+to ROI1 as "Ru + Ti". That added a flat residual (66 % of the sum on 120 and 125, 19-21 % on 222 and 223) and diluted every
+3.3 nm relative change. On the 7 nm and 4.1 nm files ROI1 and ROI2 are both signal ROIs (two spots), so nothing changes there.
+`sync_abs.py` also did not divide by the monitor; it now divides by Monitor x transm (changes the 7 nm values by at most 0.2 %).
+
+**Fixed:** `data/Stationary_Scans.txt` (labels), `extract.py` (no Ti ROI when the note says background), `extract3.py`,
+`robust_cv.py`, `make_plot_data.py` (no Ti channel for those scans), `sync_abs.py` (signal ROIs only, monitor x transm).
+**Re-run:** `extract3.py` (with the existing `cv_timing.json`), `sync_abs.py`, `curves_sync.py`, `ctr2cv.py`, `robust_cv.py`,
+`make_plot_data.py`, `make_plot_data_sync.py`, `fig_wf_pme.py`, `fig_robust.py`, `make_onepager.py`, `make_slide_figures.py`.
+The 7 nm and 4.1 nm entries of `cv3.json` and `robust_cv.json` are unchanged.
+
+**Corrected numbers** (clock-synced step, 0 to 0.7 V Ag/AgCl, `sync_abs.json`):
+
+| Scan | 3.3 nm reflection | before | now |
+|---|---|---|---|
+| 120 | (0 -1 2.75) | -9.7 +- 1.3 % | -25.4 +- 3.6 % |
+| 222 | (0 -1 3.16) | +9.6 +- 0.5 % | +11.7 +- 0.6 % |
+| 223 | (0 -1 3.16) | +7.0 +- 1.5 % | +11.9 +- 0.9 % |
+| 125 | (0 -1 3.25) | -8.5 +- 0.9 % | -20.0 +- 1.7 % |
+| 147 | (0 -1 1.25) | -3.3 +- 0.6 % | -20.0 +- 1.3 % (hysteretic, still not used) |
+
+Per reflection, 3.3 nm vs 7 nm: L 2.75 -25.4 +- 3.6 % vs -20.3 +- 0.7 %; L 3.16 +11.75 +- 0.48 % vs +15.1 +- 1.0 %;
+L 3.25 -20.0 +- 1.7 % vs +8.1 +- 0.8 %. So the earlier "7 nm changes 1.6-2.1x more than 3.3 nm" does not hold: 7 nm / 3.3 nm
+is 0.80 +- 0.11 at L 2.75 and 1.27 +- 0.10 at L 3.16. SPEC's own Eiger1 ROI (independent of these ROIs, from
+`../2026-11-16_independent_review/checks.json`) gives -24.0 +- 3.3 % (120), +10.8 / +11.1 % (222 / 223) and -16.2 % (125).
+The 7 nm comparison above uses both 7 nm spots summed (the integrated reflection); the 7 nm film (Ru) spot alone changes about
+twice as much (`slideB2_ru_ti_spots.png`).
+
+Half-way potentials (`curves_sync.json`, raw): 3.3 nm 0.195, 0.199, 0.250 V (mean 0.215 +- 0.018; before 0.241 +- 0.037);
+7 nm 0.165, 0.242, 0.206, 0.197 V (mean 0.202 +- 0.016). Difference +0.012 +- 0.024 V. (`fig_wf_pme.py` prints a sigma that
+counts only the switch errors, as the earlier 7.6 sigma did; see the 16 Nov review for how slope and work-function scatter
+enter.)
+
+**Not re-run, now stale for 3.3 nm:** `cvfit_*.json` / `cvfit*.py` (x_OH fits to the CV curves), `slide11_cv_fit.png` (reads
+`cvfit_sum.json`), the 3.3 nm "Ru+Ti" and "sum" values in the tables of this README below (Results, Joint fits, Robustness,
+Absolute sync, Clock-synced half-way potentials), and the 3.3 nm statements in `independent_review.md` and
+`slides_outline*.txt`. Statements below that a "Ti ROI" is flat on 3.3 nm refer to the background box. `rod153.py` (the
+3.3 nm rod) subtracts the ROI2 / ROI3 sums again from ROI1; ROI1 is already background-subtracted, so that second step removes
+only the boxes' residual. It was not re-run.
+
 ## Steps
 
 1. `extract.py`, `extract2.py`: period in points from the data (`ctrfit.echem.analysis.dominant_period`), snapped to whole
@@ -47,7 +91,7 @@ No SPEC file: no monitor or filter normalisation, and the time comes from the po
 Changes are linear 0 -> 0.7 V, in %.
 
 The response is reversible, the anodic and cathodic sweeps nearly overlap, and most of it happens between 0 and 0.4 V.
-The Ti ROI is flat in every scan except 344 (noisy, 21% free-sine amplitude, Ru/Ti 6.2: a different ROI layout).
+The Ti ROI is flat in every scan except 344 (noisy, 21% free-sine amplitude, Ru/Ti 6.2: a different ROI layout). [2026-12-03: on 3.3 nm this "Ti ROI" is a background box; see the correction at the top.]
 
 Joint fits (7 nm, x_OH + dz_Obr):
 
@@ -73,7 +117,7 @@ C' OH fit:
   depends on the fringe phase, so the 125 mismatch says more about that model than about the data.
 - The measured Ru/Ti count ratio depends on where the ROIs were drawn: 311 and 344 at the same HKL give 2.1 and 6.2.
   So it cannot test the film/substrate split directly.
-- The flat Ti ROI with the large Ru change means the surface does not interfere with the part of the signal in the Ti ROI.
+- The flat Ti ROI with the large Ru change means the surface does not interfere with the part of the signal in the Ti ROI. [2026-12-03: holds for 7 nm only; on 3.3 nm the "Ti ROI" is a background box.]
   The CTR fits assume one coherent film + substrate + surface amplitude. A model with an incoherent substrate fraction is the natural test.
 
 ## Model-free check of the CTR series (`dratio.py`, `fringes.py`)
@@ -324,7 +368,7 @@ film's connection to the CE / RE:
   The monitor is steady to 0.5 %. The logbook says the cell window broke during the rod.
 - **No L offset:** with the SPEC L, the (0 -1 1) and (0 -1 3) Bragg peaks fall at exactly 1.00 and 3.00. The earlier
   "0.02-0.05 below nominal" came from the wrong start and is withdrawn.
-- **Usable range:** the ROI sums are raw (unprocessed) and the signal is inside ROI1 on almost all frames (the
+- **Usable range:** the ROI sums are raw (unprocessed) [2026-12-03: not so; ROI1 is from background-subtracted images, see the top] and the signal is inside ROI1 on almost all frames (the
   user's check of the images). Below L about 2.4 the signal is weak and the frame-to-frame profiles are step-shaped:
   the edge of the phi rocking profile, not the spot leaving the ROI (an earlier version of this section said so;
   withdrawn). From 2.40 up each scan's mean over the frames (normalised by transm and monitor) is used as a

@@ -15,16 +15,22 @@ def info():
         if len(s) >= 10 and s[0].isdigit():
             note = line.split("#", 1)[1] if "#" in line else ""
             ru = "ROI1" if "ROI1 Ru" in note else "ROI2"
+            ti = "ROI2" if ru == "ROI1" else "ROI1"
+            if "background" in note:            # 3.3 nm files: ROI2 / ROI3 are background boxes, not a Ti spot (2026-12-03)
+                ti = None
             rows.append(dict(scan=int(s[0]), H=int(s[1]), K=int(s[2]), L=float(s[3]), start=int(s[5]), stop=int(s[6]),
-                             film=s[9], ru=ru, ti="ROI2" if ru == "ROI1" else "ROI1", note=note.strip()))
+                             film=s[9], ru=ru, ti=ti, note=note.strip()))
     return rows
 
 def load(r):
+    """Ru and Ti ROI sums with errors. A scan with no Ti spot (ti None) gets Ti = 0, so Ru + Ti is the signal ROI alone."""
     t = parse_roi_sums(open(f"{RAW}/ROIs_s{r['scan']}_sums.txt").read())[r["scan"]]
     g = lambda c: np.asarray(t[c], float)
-    ru, ti = g(r["ru"]), g(r["ti"])
     err = lambda c, I: g(c + "_err") if c + "_err" in t else np.sqrt(np.maximum(np.abs(I), 1.0))   # no _err: sqrt(I)
-    sru, sti = err(r["ru"], ru), err(r["ti"], ti)
+    ru = g(r["ru"]); sru = err(r["ru"], ru)
+    if r["ti"] is None:
+        return ru, np.zeros_like(ru), sru, np.zeros_like(ru)
+    ti = g(r["ti"]); sti = err(r["ti"], ti)
     return ru, ti, sru, sti
 
 def potential(n, n0, P):

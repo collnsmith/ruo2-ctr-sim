@@ -23,7 +23,9 @@ for r in info():
     ru, ti, sru, sti = load(r)
     y = ru + ti
     a, b = r["start"], min(r["stop"], y.size - 1)
-    rel = {"sum": y / y[a:a + 6].mean(), "Ti": ti / ti[a:a + 6].mean(), "Ru": ru / ru[a:a + 6].mean()}
+    rel = {"sum": y / y[a:a + 6].mean(), "Ru": ru / ru[a:a + 6].mean()}
+    if r["ti"] is not None:                                   # no Ti spot on the 3.3 nm scans (2026-12-03)
+        rel["Ti"] = ti / ti[a:a + 6].mean()
     row = {}
     for k, s in rel.items():
         seg = s[a:b]
@@ -35,7 +37,7 @@ for r in info():
                       shuffled_sine_pp=float(np.median([best_sine(np.concatenate([blocks[i] for i in rng.permutation(len(blocks))]))
                                                          for _ in range(5)])))
     out[r["scan"]] = row
-    s, t = row["sum"], row["Ti"]
+    s, t = row["sum"], row.get("Ti", dict(sine_pp=np.nan))
     print(f"{r['scan']} {r['film']:>3s} nm ({r['H']:2d} {r['K']:2d} {r['L']:4.2f}) sum: sine p-p {100*s['sine_pp']:5.1f} %, "
           f"range {100*s['range']:5.1f} %, noise/pt {100*s['noise']:4.1f} %, block-shuffled sine {100*s['shuffled_sine_pp']:4.1f} % | "
           f"Ti sine p-p {100*t['sine_pp']:4.1f} % | Ru sine p-p {100*row['Ru']['sine_pp']:5.1f} %")

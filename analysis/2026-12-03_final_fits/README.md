@@ -119,8 +119,7 @@ change where the stationary scans were taken; the whole-segment fit does not ass
   against the stationary scans. The measured-change summary panel was dropped; its numbers are in the text.
   Built panel by panel (outline.json; review in figure5_review_r1.json, round 2 accepted; rounds 3-4 restyled to the paper's
   look: DejaVu Sans, boxed frames with inward ticks, the draft's greens (3.3 nm dark green, 7 nm tab:green, thinner darker as
-  in its Fig. 2a), open circles / squares; no titles, reflections named inside the axes, the rest left to the caption). Panel b: drift-corrected curves, each scan relative to its value at 0.22 V SHE. Panel c: fit linear in E with
-  quadratic drift (`sync_abs.json`, "linear").
+  in its Fig. 2a), open circles / squares; no titles, reflections named inside the axes, the rest left to the caption). The changes quoted in the text: fit linear in E with quadratic drift (`sync_abs.json`, "linear").
 - `fig_sxrd_SI_ctr.png` (183 mm): all 7 nm rod segments (five potentials and open circuit) with the CTR fit.
 - The CSV files are the tables each panel was drawn from.
 

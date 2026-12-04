@@ -4,14 +4,16 @@
  "ncol": 12,
  "row_heights_mm": [
   52,
-  56
+  56,
+  40
  ],
  "data": [
   "model_rod.csv",
   "stationary_curves.csv",
   "measured_vs_model.csv",
   "rods_7nm.csv",
-  "measured_change.csv"
+  "measured_change.csv",
+  "ctr_vs_stationary_ratio.csv"
  ],
  "panels": [
   {
@@ -61,6 +63,18 @@
    "data_path": "stationary_curves.csv",
    "label_budget": 4,
    "ask": "Three panels sharing y, percent change vs E in V SHE: (0 1 2.75), (0 1 3.16), (2 0 1.75) metal rod; per film the mean over scans, anodic and cathodic sweeps"
+  },
+  {
+   "letter": "e",
+   "role": "supporting",
+   "row": 2,
+   "col": 0,
+   "colspan": 12,
+   "chart_family": "line plus points, ratio vs potential",
+   "data_path": "ctr_vs_stationary_ratio.csv",
+   "label_budget": 2,
+   "message": "Read at the stationary-scan positions, the fixed-potential CTRs follow the stationary-scan change with potential",
+   "ask": "I(3.16)/I(2.75) relative to 0.20 V SHE vs E: stationary-scan curve (7 nm) and CTR points from the narrow L windows"
   }
  ]
 }

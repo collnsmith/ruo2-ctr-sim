@@ -113,12 +113,12 @@ change where the stationary scans were taken; the whole-segment fit does not ass
 - `fig_sxrd_main.png` (180 mm): a model rod for CUS H2O vs OH; b measured 7 nm (0 1 L) rod at the five controlled
   potentials (lines only, open circuit left out) with linear zoom insets at L 2.75 and 3.16; c measured change
   0.20 -> 0.90 V SHE against the model's direction; d stationary scans at L 2.75, 3.16 and a metal rod, both films.
+  e (full width) I(3.16) / I(2.75) vs potential, 7 nm: CTR rods read at L 2.75-2.77 / 3.15-3.17 against the stationary scans.
   Built panel by panel (outline.json; review in figure5_review_r1.json, round 2 accepted; rounds 3-4 restyled to the paper's
   look: DejaVu Sans, boxed frames with inward ticks, the draft's greens (3.3 nm dark green, 7 nm tab:green, thinner darker as
   in its Fig. 2a), open circles / squares; no titles, reflections named inside the axes, the rest left to the caption). Panel b: drift-corrected curves, each scan relative to its value at 0.22 V SHE. Panel c: fit linear in E with
   quadratic drift (`sync_abs.json`, "linear").
-- `fig_sxrd_SI_ctr.png` (183 mm): all 7 nm rod segments with the fit; the CTR vs stationary ratio above, CTR points read in the
-  narrow window only (L 2.75-2.77 / 3.15-3.17; the wider windows stay in the CSV).
+- `fig_sxrd_SI_ctr.png` (183 mm): all 7 nm rod segments (five potentials and open circuit) with the CTR fit.
 - The CSV files are the tables each panel was drawn from.
 
 ## Plot data (`plot_data/`)

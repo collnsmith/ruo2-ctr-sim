@@ -1,0 +1,55 @@
+{
+ "editor_verdict": "minor_revision",
+ "outline_revisions": [],
+ "violations": [
+  {
+   "severity": "MAJOR",
+   "rule_ref": "1.4",
+   "location": "panel b row header",
+   "panel_letter": "b",
+   "finding": "Row header says the intensity follows the potential, which the metal-rod small multiple contradicts (it is flat by design)",
+   "fix": "Qualify the header: intensity follows the potential at the adsorbate-sensitive reflections, not on the metal rod"
+  },
+  {
+   "severity": "MAJOR",
+   "rule_ref": "1.4",
+   "location": "panel c title",
+   "panel_letter": "c",
+   "finding": "Title says the measured change has the model sign, but for the metal rods the model gives about zero and 3.3 nm changes by -2.2 percent, so the claim holds only at L 2.75 and 3.16",
+   "fix": "Qualify the title to the two adsorbate-sensitive reflections and keep the metal rods as the near-zero control"
+  },
+  {
+   "severity": "MINOR",
+   "rule_ref": "4.5",
+   "location": "panel d, 0.10 V SHE markers and dashed line",
+   "panel_letter": "d",
+   "finding": "The light green open markers for 0.10 V SHE are faint against white and may vanish in print",
+   "fix": "Use a mid-tone green for 0.10 V SHE while keeping open markers and the dashed line"
+  },
+  {
+   "severity": "MINOR",
+   "rule_ref": "1.5",
+   "location": "panels b and c",
+   "panel_letter": "c",
+   "finding": "Number of scans per reflection and film is not shown in the panels",
+   "fix": "State scans per reflection and film in the caption"
+  },
+  {
+   "severity": "MINOR",
+   "rule_ref": "1.7",
+   "location": "panels b and c y quantities",
+   "panel_letter": "b",
+   "finding": "Panel b is referenced to each scan at 0.22 V SHE while panel c is a fitted linear change from 0.20 V SHE, so end values differ by a few percent",
+   "fix": "Define both quantities in the caption"
+  },
+  {
+   "severity": "MINOR",
+   "rule_ref": "2.1",
+   "location": "panel a series labels",
+   "panel_letter": "a",
+   "finding": "The 3.3 nm curve is a model built from the fitted 4.1 nm film at 10.2 trilayers, which the label does not say",
+   "fix": "State the construction of the 3.3 nm model in the caption"
+  }
+ ],
+ "strongest_aspect": "Panels a to c read as one argument: where the model says each reflection moves, the stationary scans move that way in both films, and the metal rod stays flat"
+}

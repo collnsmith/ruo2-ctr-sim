@@ -79,6 +79,43 @@ variant B fit (0.00 to 0.44) came from its film step, fitted with dz_Obr free an
   (3.3 nm +42 to +62 %), against -20 % measured on 3.3 nm. With this film structure (thickness spread
   2.3 TL) the fringe explanation is not reproduced; the earlier grid found that sign only with a sharp thickness (spread 0.5 TL).
 
+## Which surface or film changes give the stationary-scan pattern? (`alternatives.json`)
+
+Model change (%) at the stationary-scan reflections and the metal rods, final fit, from a CUS-H2O surface:
+
+| Change | 7 nm L 2.75 | 7 nm L 3.16 | 7 nm metal rod | 3.3 nm L 2.75 | 3.3 nm L 3.16 | 3.3 nm metal rod |
+|---|---|---|---|---|---|---|
+| CUS H2O -> OH (x_OH 0 -> 1) | -38.2 | +51.4 | +0.0 | -26.6 | +24.5 | +0.6 |
+| bridging OH -> O (dz_Obr 0.35 -> 0 A) | -21.2 | +33.2 | +0.0 | -10.7 | +2.4 | +3.7 |
+| CUS water lost (theta 1 -> 0.7) | -10.4 | +9.3 | +0.0 | -10.0 | +7.8 | +1.5 |
+| (bi)sulfate on 30 % of CUS | -34.7 | +40.8 | +0.0 | -33.3 | +25.2 | +1.7 |
+| CUS water up 0.2 A | +3.3 | +2.9 | +0.0 | -3.6 | +14.0 | +0.5 |
+| electrolyte onset out 0.5 A | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 |
+| in-plane O out 0.05 A | +3.5 | -3.2 | +0.0 | +2.5 | -3.3 | +1.0 |
+| film lattice +0.1 % (eps_perp) | +12.0 | +13.5 | -0.0 | +1.1 | -12.5 | +1.2 |
+| near-surface O u +0.01 | +21.2 | +27.3 | +0.0 | +14.7 | +8.8 | +3.2 |
+| measured (step fit) | -20.3 | +15.1 | -0.0 | -25.4 | +11.7 | -1.6 |
+
+Only changes of the CUS adsorbate (H2O -> OH, partial water loss, (bi)sulfate on CUS) give L 2.75 down and L 3.16 up in both
+films with the metal rods near zero. A bridging-O shift does so on 7 nm but barely moves 3.3 nm L 3.16. Film strain, water
+height, in-plane or near-surface O and the electrolyte layer do not. X-rays see the O (and S) density, not H.
+
+## CTR series vs stationary scans at the same L (`figures/ctr_vs_stationary_ratio.csv`)
+
+I(3.16) / I(2.75) relative to 0.20 V SHE, 7 nm. CTR rods, read in L 2.75-2.77 and 3.15-3.17: 1.15 (0.35 V SHE), 1.36 (0.55 V),
+1.52 (0.90 V); stationary scans 1.42 at 0.55 V and 1.66 at the top bin (0.87 V). Wider windows (2.75-2.80 / 3.13-3.19) give
+only 1.15 at 0.90 V, because these points sit on steep fringe flanks. So the fixed-potential rods show nearly the stationary-scan
+change where the stationary scans were taken; the whole-segment fit does not assign it to x_OH (see the trend test above).
+
+## Figures (`figures/`)
+
+- `fig_sxrd_main.png` (180 mm): a model rod for CUS H2O vs OH; b stationary scans at L 2.75, 3.16 and a metal rod, both films;
+  c measured change 0.20 -> 0.90 V SHE against the model's direction; d 7 nm rod segment and fit at 0.10 and 0.90 V SHE.
+  Built panel by panel (outline.json; review in figure5_review_r1.json, round 2 accepted). Panel b: drift-corrected curves, each
+  scan relative to its value at 0.22 V SHE. Panel c: fit linear in E with quadratic drift (`sync_abs.json`, "linear").
+- `fig_sxrd_SI_ctr.png` (183 mm): all 7 nm rod segments with the fit; the CTR vs stationary ratio above.
+- The CSV files are the tables each panel was drawn from.
+
 ## Plot data (`plot_data/`)
 
 - `a_model_rod_01.csv`: model |F| on (0 ±1 L) for CUS H2O and OH, 7 nm and 3.3 nm structures.

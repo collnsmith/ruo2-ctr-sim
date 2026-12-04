@@ -3,8 +3,8 @@
  "width_mm": 180,
  "ncol": 12,
  "row_heights_mm": [
-  52,
-  56,
+  98.9,
+  76,
   40
  ],
  "data": [
@@ -21,60 +21,36 @@
    "role": "hero",
    "row": 0,
    "col": 0,
-   "colspan": 4,
-   "chart_family": "model rod lines, log y",
-   "message": "On the (0 1) rod, turning CUS H2O into OH lowers the intensity at L 2.75 and raises it at L 3.16 for both film models",
-   "data_path": "model_rod.csv",
+   "colspan": 12,
+   "chart_family": "stacked data and model rods, log y, zoom insets",
+   "message": "Measured 7 nm rods change with potential where the 7 nm model separates CUS H2O from OH",
+   "data_path": "rods_7nm.csv",
    "label_budget": 3,
-   "ask": "Model |F| vs L from 2.4 to 3.6, log y, CUS H2O and CUS OH for the 7 nm and 3.3 nm film models, dotted verticals at L 2.75 and 3.16"
+   "ask": "7 nm data at five potentials above the 7 nm model for CUS H2O and OH, insets at L 2.75 and 3.16"
   },
   {
    "letter": "b",
    "role": "primary",
-   "row": 0,
-   "col": 4,
-   "colspan": 8,
-   "chart_family": "overlaid data lines with zoom insets, log y",
-   "message": "The 7 nm rod changes with potential at the stationary-scan positions, visible in zooms at L 2.75 and 3.16",
-   "data_path": "rods_7nm.csv",
-   "label_budget": 3,
-   "ask": "7 nm (0 1 L) data at five potentials, lines only, log y, linear zoom insets at L 2.75 and 3.16"
-  },
-  {
-   "letter": "c",
-   "role": "supporting",
    "row": 1,
    "col": 0,
-   "colspan": 4,
-   "chart_family": "dot plot with model markers",
-   "message": "The change from 0.20 to 0.90 V SHE has the sign the fitted model gives for CUS H2O to OH at both adsorbate-sensitive reflections; the metal rods barely change",
-   "data_path": "measured_change.csv",
-   "label_budget": 3,
-   "ask": "For L 2.75, L 3.16 and the metal rod: measured change from 0.20 to 0.90 V SHE with error bars per film, zero line, and the direction the model gives for full CUS H2O to OH per group"
+   "colspan": 12,
+   "data_path": "stationary_curves.csv",
+   "chart_family": "time and potential dependence, three stacked plots each",
+   "label_budget": 5,
+   "message": "The stationary-scan intensity follows the potential in time (b) and against potential (c)",
+   "ask": "relative intensity vs time from the EC start, one scan per film and reflection, offset by reflection, grey potential behind"
   },
   {
    "letter": "d",
    "role": "supporting",
-   "row": 1,
-   "col": 4,
-   "colspan": 8,
-   "chart_family": "three small multiples, change vs potential",
-   "message": "At fixed L the intensity follows the potential reversibly: down at L 2.75, up at L 3.16 and flat on the metal rod, in both films",
-   "data_path": "stationary_curves.csv",
-   "label_budget": 4,
-   "ask": "Three panels sharing y, percent change vs E in V SHE: (0 1 2.75), (0 1 3.16), (2 0 1.75) metal rod; per film the mean over scans, anodic and cathodic sweeps"
-  },
-  {
-   "letter": "e",
-   "role": "supporting",
    "row": 2,
    "col": 0,
    "colspan": 12,
-   "chart_family": "line plus points, ratio vs potential",
    "data_path": "ctr_vs_stationary_ratio.csv",
+   "chart_family": "line plus points, ratio vs potential",
    "label_budget": 2,
    "message": "Read at the stationary-scan positions, the fixed-potential CTRs follow the stationary-scan change with potential",
-   "ask": "I(3.16)/I(2.75) relative to 0.20 V SHE vs E: stationary-scan curve (7 nm) and CTR points from the narrow L windows"
+   "ask": "I(3.16)/I(2.75) relative to 0.20 V SHE vs E"
   }
  ]
 }

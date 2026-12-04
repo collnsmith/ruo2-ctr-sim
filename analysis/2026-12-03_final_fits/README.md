@@ -110,11 +110,13 @@ change where the stationary scans were taken; the whole-segment fit does not ass
 
 ## Figures (`figures/`)
 
-- `fig_sxrd_main.png` (180 mm): a model rod for CUS H2O vs OH; b measured 7 nm (0 1 L) rod at the five controlled
-  potentials (lines only, open circuit left out) with linear zoom insets at L 2.75 and 3.16; c measured change
-  0.20 -> 0.90 V SHE against the model's direction; d stationary scans at L 2.75, 3.16 and a metal rod, both films.
-  e (full width) I(3.16) / I(2.75) vs potential, 7 nm: CTR rods read at L 2.75-2.77 / 3.15-3.17 against the stationary scans.
-  Panels are tiled with 4 mm between columns and 1 mm between rows, the blank strip under each row trimmed.
+- `fig_sxrd_main.png` (180 mm): a three stacked plots on one L axis: measured 7 nm (0 1 L) rod at the five
+  controlled potentials (lines, open circuit left out; linear zoom insets at L 2.75 and 3.16), the 7 nm model and the
+  3.3 nm model for CUS H2O vs OH, each on its own |F| scale; b stationary scans against potential and c against time
+  (EC-Lab clock, t = 0 at the EC sequence start, one scan per film and reflection, no drift removed, applied potential in
+  grey; `panel_c_time_traces.csv`, `panel_c_potential_trace.csv`), three stacked plots each (metal rod, L 3.16, L 2.75)
+  with the same y-range per reflection in b and c; d I(3.16) / I(2.75) vs potential, CTRs at L 2.75-2.77 / 3.15-3.17
+  against the stationary scans. The measured-change summary panel was dropped; its numbers are in the text.
   Built panel by panel (outline.json; review in figure5_review_r1.json, round 2 accepted; rounds 3-4 restyled to the paper's
   look: DejaVu Sans, boxed frames with inward ticks, the draft's greens (3.3 nm dark green, 7 nm tab:green, thinner darker as
   in its Fig. 2a), open circles / squares; no titles, reflections named inside the axes, the rest left to the caption). Panel b: drift-corrected curves, each scan relative to its value at 0.22 V SHE. Panel c: fit linear in E with
